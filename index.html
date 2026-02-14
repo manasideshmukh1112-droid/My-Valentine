@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Love</title>
+    <style>
+        body { background-color: #121212; color: #fff; font-family: 'Georgia', serif; margin: 0; display: flex; justify-content: center; align-items: center; min-height: 100vh; overflow-x: hidden; }
+        .container { text-align: center; padding: 20px; max-width: 500px; z-index: 10; position: relative; }
+        
+        /* The Pulsing Heart Button */
+        #heart-btn { cursor: pointer; animation: heartbeat 1.2s infinite; filter: drop-shadow(0 0 15px #ff4d4d); }
+        @keyframes heartbeat { 0% { transform: scale(1); } 20% { transform: scale(1.25); } 40% { transform: scale(1); } 60% { transform: scale(1.15); } 100% { transform: scale(1); } }
+
+        #content { display: none; }
+        
+        /* Romantic Photo Frame */
+        .photo-frame { border: 10px solid #fff; border-radius: 5px; box-shadow: 0 0 50px rgba(255, 77, 77, 0.3); width: 100%; max-height: 400px; object-fit: cover; margin-bottom: 30px; animation: imageEntrance 2s ease-out; }
+        @keyframes imageEntrance { from { opacity: 0; filter: grayscale(100%); transform: scale(0.9); } to { opacity: 1; filter: grayscale(0%); transform: scale(1); } }
+
+        /* Spotify Button */
+        .music-button { display: inline-block; background: #1DB954; color: white; padding: 15px 35px; border-radius: 50px; text-decoration: none; font-weight: bold; margin-bottom: 30px; box-shadow: 0 10px 20px rgba(29, 185, 84, 0.4); transition: 0.3s; }
+
+        /* The Letter with a Glow Effect */
+        .letter-text { background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(10px); padding: 30px; border-radius: 20px; line-height: 1.8; text-align: left; border: 1px solid rgba(255, 255, 255, 0.1); box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+        .letter-text p { opacity: 0; transform: translateY(20px); animation: fadeInUp 1s forwards; margin-bottom: 20px; }
+        @keyframes fadeInUp { to { opacity: 1; transform: translateY(0); } }
+
+        /* Floating Animation Elements */
+        .particle { position: fixed; pointer-events: none; z-index: 1; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div id="opener">
+            <div id="heart-btn" onclick="reveal()">
+                <svg width="120" height="120" viewBox="0 0 24 24" fill="#ff4d4d"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+            </div>
+            <p style="color: #ff4d4d; font-weight: bold; margin-top: 20px; letter-spacing: 3px; font-size: 0.8rem;">FOR YOU, PRANESH</p>
+        </div>
+
+        <div id="content">
+            <a href="spotify:track:0f3C3p1H6E6T7U0r6A0X6M" class="music-button">🎧 Play "Raabta" & Return</a>
+            
+            <img src="https://i.postimg.cc/y6bcWwHm/IMG20250218004556.jpg" class="photo-frame">
+            
+            <div class="letter-text">
+                <h2 style="color: #ff4d4d; text-align: center; margin-bottom: 25px;">To My Favorite Person,</h2>
+                
+                <p style="animation-delay: 0.5s;">I wanted to do something a little different this time because "thank you" or "I love you" doesn't always feel like enough. I built this little corner of the internet just for us.</p>
+                
+                <p style="animation-delay: 1.5s;">I know our relationship isn’t perfect. We’ve had our ups and downs, our misunderstandings, and moments where things felt hard. But even with all that, what we have is the most beautiful and meaningful part of my life. Loving you has been the greatest blessing I could ever ask for.</p>
+                
+                <p style="animation-delay: 2.5s;">You are my safe place, my comfort, my happiness, and my strength. When I think about my future, I don’t see it without you in it. I don’t want a life that doesn’t have your laughter, your voice, your presence beside me. Being with you feels like home.</p>
+
+                <p style="animation-delay: 3.5s;">I promise to stand by you through every challenge. No matter what obstacles come our way, we will face them together. I will hold your hand when things get tough, remind you of your strength when you forget it, and never stop choosing you.</p>
+
+                <p style="animation-delay: 4.5s;">Let’s grow together. Let’s learn from our mistakes. Let’s forgive quickly, communicate honestly, and never let pride be bigger than our love. I don’t want perfection — I want us. Real, imperfect, but deeply in love.</p>
+
+                <p style="animation-delay: 5.5s;">Be with me, and I will be with you — not just in the easy moments, but in every season of life. Forever isn’t just a word to me when it comes to you. It’s a promise.</p>
+                
+                <p style="text-align: right; animation-delay: 6.5s;"><strong>With all my heart,<br>Yours always ❤️</strong></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function reveal() {
+            document.getElementById('opener').style.display = 'none';
+            document.getElementById('content').style.display = 'block';
+            setInterval(spawnParticle, 250);
+        }
+
+        function spawnParticle() {
+            const p = document.createElement('div');
+            p.classList.add('particle');
+            p.innerHTML = Math.random() > 0.3 ? '❤️' : '✨';
+            p.style.left = Math.random() * 100 + 'vw';
+            p.style.top = '100vh';
+            p.style.fontSize = (Math.random() * 15 + 10) + 'px';
+            document.body.appendChild(p);
+            
+            const duration = Math.random() * 3000 + 4000;
+            p.animate([
+                { transform: 'translateY(0) rotate(0deg)', opacity: 1 },
+                { transform: `translateY(-110vh) rotate(${Math.random() * 720}deg)`, opacity: 0 }
+            ], { duration: duration, easing: 'linear' });
+
+            setTimeout(() => p.remove(), duration);
+        }
+    </script>
+</body>
+</html>
